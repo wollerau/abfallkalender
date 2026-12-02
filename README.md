@@ -26,11 +26,11 @@ https://wollerau.github.io/abfallkalender/
 | Kalender | Link |
 |---|---|
 | Übersicht aller Kalender (für den QR-Code) | `…/abfallkalender/` |
-| 🗑️ Kehricht | `[…/abfallkalender/?k=kehricht]` |
-| 🪴 Grüngut | `[…/abfallkalender/?k=gruengut]` |
-| 📦 Karton | `[…/abfallkalender/?k=karton]` |
-| 📰 Altpapier | `[…/abfallkalender/?k=altpapier]` |
-| 🪵 Häckselservice | `[…/abfallkalender/?k=haeckseln]` |
+| 🗑️ Kehricht | `…/abfallkalender/?k=kehricht` |
+| 🪴 Grüngut | `…/abfallkalender/?k=gruengut` |
+| 📦 Karton | `…/abfallkalender/?k=karton` |
+| 📰 Altpapier | `…/abfallkalender/?k=altpapier` |
+| 🪵 Häckselservice | `…/abfallkalender/?k=haeckseln` |
 
 ## Was die Seite macht
 
