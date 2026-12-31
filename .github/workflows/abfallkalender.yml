@@ -27,17 +27,17 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Dateien holen
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Python einrichten
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
       - name: Termine aus den Google-Kalendern laden
         run: |
-          pip install icalendar recurring-ical-events
-          python scripts/termine.py
+          pip install --quiet icalendar recurring-ical-events
+          python -u scripts/termine.py
 
       - name: Pages vorbereiten
         uses: actions/configure-pages@v5
