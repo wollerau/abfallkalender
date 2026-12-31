@@ -1,0 +1,52 @@
+# Holt täglich die Abfuhrtermine aus den Google-Kalendern
+# und veröffentlicht die Website neu (GitHub Pages).
+
+name: Website mit aktuellen Terminen veröffentlichen
+
+on:
+  push:
+    branches: [main]          # bei jeder Änderung an der Website
+  schedule:
+    - cron: "17 3 * * *"      # täglich ca. 04:17 Uhr Schweizer Zeit (03:17 UTC)
+  workflow_dispatch:          # manuell über den Reiter «Actions» starten
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  veroeffentlichen:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Dateien holen
+        uses: actions/checkout@v4
+
+      - name: Python einrichten
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Termine aus den Google-Kalendern laden
+        run: |
+          pip install icalendar recurring-ical-events
+          python scripts/termine.py
+
+      - name: Pages vorbereiten
+        uses: actions/configure-pages@v5
+
+      - name: Website hochladen
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Website veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@v4
